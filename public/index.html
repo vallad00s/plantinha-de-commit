@@ -1,23 +1,207 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101713">
-  <meta name="description" content="Um pequeno jardim que cresce com teus dias de atividade no GitHub. Cultiva tua hortênsia, respeita tuas pausas e compartilha tua plantinha.">
-  <title>Plantinha de Commit — um jardim que cresce contigo</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <header class="topbar"><a class="brand" href="/" aria-label="Plantinha de Commit, início"><span class="brand-icon" aria-hidden="true">✿</span> plantinha<span class="brand-light"> de commit</span></a><a class="source" href="https://github.com/vallad00s/plantinha-de-commit" target="_blank" rel="noopener noreferrer">Feito de código & cuidado <span aria-hidden="true">↗</span></a></header>
-  <main>
-    <section class="intro" aria-labelledby="heading"><span class="eyebrow"><span class="dot"></span> UM PEQUENO JARDIM DIGITAL</span><h1 id="heading">Teu código também<br>pode <em>florescer.</em></h1><p>Transforma teus dias no GitHub em uma hortênsia.<br>Um pouquinho de cuidado, uma folha de cada vez.</p>
-      <form id="search"><label for="username">Teu nome de usuário no GitHub</label><div class="input-row"><span aria-hidden="true">@</span><input id="username" name="username" placeholder="teu-usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" required pattern="[A-Za-z0-9][A-Za-z0-9-]{0,38}" aria-describedby="status"><button id="grow" type="submit">Cultivar minha plantinha <span aria-hidden="true">↗</span></button></div></form>
-      <p id="status" role="status" aria-live="polite">Sem login. Sem competição. No teu tempo.</p>
-    </section>
-    <section class="garden" aria-label="Tua plantinha"><div class="garden-heading"><span class="eyebrow">TEU CANTINHO VERDE</span><span class="live-tag" id="mode">PRÉVIA DO JARDIM</span></div><div class="garden-main"><div class="plant-scene"><span class="star star-one" aria-hidden="true">✧</span><span class="star star-two" aria-hidden="true">✦</span><div class="halo"></div><div id="plant" class="plant"></div><span class="plant-caption">hortênsia · Hydrangea macrophylla</span></div><div class="garden-copy"><span class="plant-number" id="owner">UM VASINHO CHEIO DE POSSIBILIDADES</span><h2 id="stage-title">Tudo começa<br>com uma semente.</h2><p id="message">Teu próximo projeto pode virar flor.<br>Digita teu usuário e vê o que já cultivou.</p><div class="stats"><div><strong id="days">—</strong><span>dias cultivados</span></div><div><strong id="week">—</strong><span>nesta semana</span></div></div><div class="progress-heading"><span id="progress-label">Um dia de cuidado já faz brotar</span><span id="progress-value">0 / 1</span></div><progress id="progress" value="0" max="1" aria-label="Progresso para o próximo estágio"></progress><p class="rest-note"><span aria-hidden="true">☾</span> Pausas fazem parte do cultivo. Tua planta não perde folhas.</p></div></div><div class="garden-footer"><span id="card-note">Um jardim só teu, para levar aonde quiser.</span><div class="share-actions"><button class="subtle" id="copy" disabled>Copiar para o README <span aria-hidden="true">↗</span></button><button class="download" id="download" disabled>Baixar cartão SVG <span aria-hidden="true">↓</span></button></div></div></section>
-    <section class="activity-section" aria-labelledby="activity-title"><div class="section-heading"><h2 id="activity-title">Pequenos cuidados, dia após dia.</h2><span id="calendar-label">Teu último ano no GitHub</span></div><div class="activity-wrap"><div id="activity" class="activity" role="img" aria-label="A atividade aparecerá depois da consulta"></div></div><div class="activity-footer"><span>Um dia ativo = um dia cultivado. A quantidade de commits não muda o crescimento.</span><span class="legend">descanso <i></i><i></i><i></i><i></i> cultivo</span></div></section>
-    <section class="stages-section" aria-labelledby="stages-title"><div class="section-heading"><h2 id="stages-title">Cada fase tem sua beleza.</h2><span>SEM PRESSA PARA FLORESCER</span></div><div id="stages" class="stages"></div></section>
-    <aside class="philosophy"><span aria-hidden="true">✿</span><p>Nem todo dia precisa ser produtivo.<br><strong>Até os jardins mais bonitos precisam de descanso.</strong></p><span aria-hidden="true">✿</span></aside>
-    <details class="about"><summary>O que faz minha plantinha crescer?</summary><p>Contamos os dias com contribuições no calendário do GitHub: commits reconhecidos pelo GitHub, pull requests, issues e revisões. Cada data vale um ponto. Os estágios chegam com 0, 1, 7, 21, 45 e 90 dias acumulados no histórico, em UTC. Pausas não tiram pontos.</p><p>O calendário segue as regras de contribuição do GitHub e pode demorar para atualizar. Contagens de atividades privadas podem aparecer de forma anônima conforme as configurações do perfil e o acesso do token do servidor. Nenhum nome, conteúdo ou endereço de repositório privado é consultado. Alterações ou exclusões no histórico do GitHub podem mudar a contagem.</p></details>
-  </main><footer class="page-footer"><span>✿ plantinha de commit</span><span>Um jardim que cresce contigo.</span><a href="https://github.com/vallad00s/plantinha-de-commit">Código aberto ↗</a></footer><script type="module" src="/app.js"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101713" />
+    <meta
+      name="description"
+      content="Um pequeno jardim que cresce com teus dias de atividade no GitHub. Cultiva tua hortênsia, respeita tuas pausas e compartilha tua plantinha."
+    />
+    <title>Plantinha de Commit — um jardim que cresce contigo</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Plantinha de Commit, início">
+        <span class="brand-icon" aria-hidden="true">✿</span>
+        plantinha
+        <span class="brand-light">de commit</span>
+      </a>
+      <a
+        class="source"
+        href="https://github.com/vallad00s/plantinha-de-commit"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Código no GitHub
+        <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="heading">
+        <span class="eyebrow">
+          <span class="dot"></span>
+          UM PEQUENO JARDIM DIGITAL
+        </span>
+        <h1 id="heading">
+          Teu código também
+          <br />
+          pode
+          <em>florescer.</em>
+        </h1>
+        <p>
+          Transforma teus dias no GitHub em uma hortênsia.
+          <br />
+          Um pouquinho de cuidado, uma folha de cada vez.
+        </p>
+        <form id="search">
+          <label for="username">Teu nome de usuário no GitHub</label>
+          <div class="input-row">
+            <span aria-hidden="true">@</span>
+            <input
+              id="username"
+              name="username"
+              placeholder="teu-usuario"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="39"
+              required
+              pattern="[A-Za-z0-9][A-Za-z0-9-]{0,38}"
+              aria-describedby="status"
+            />
+            <button id="grow" type="submit">
+              Cultivar minha plantinha
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+        <p id="status" role="status" aria-live="polite">
+          Só precisa do teu usuário.
+        </p>
+      </section>
+      <section class="garden" aria-label="Tua plantinha">
+        <div class="garden-heading">
+          <span class="eyebrow">TEU CANTINHO VERDE</span>
+          <span class="live-tag" id="mode">PRÉVIA DO JARDIM</span>
+        </div>
+        <div class="garden-main">
+          <div class="plant-scene">
+            <span class="star star-one" aria-hidden="true">✧</span>
+            <span class="star star-two" aria-hidden="true">✦</span>
+            <div class="halo"></div>
+            <div id="plant" class="plant"></div>
+            <span class="plant-caption">hortênsia · Hydrangea macrophylla</span>
+          </div>
+          <div class="garden-copy">
+            <span class="plant-number" id="owner">TUA HORTÊNSIA</span>
+            <h2 id="stage-title">
+              Tudo começa
+              <br />
+              com uma semente.
+            </h2>
+            <p id="message">Digita teu usuário para ver tua plantinha.</p>
+            <div class="stats">
+              <div>
+                <strong id="days">—</strong>
+                <span>dias cultivados</span>
+              </div>
+              <div>
+                <strong id="week">—</strong>
+                <span>nesta semana</span>
+              </div>
+            </div>
+            <div class="progress-heading">
+              <span id="progress-label">Um dia de cuidado já faz brotar</span>
+              <span id="progress-value">0 / 1</span>
+            </div>
+            <progress
+              id="progress"
+              value="0"
+              max="1"
+              aria-label="Progresso para o próximo estágio"
+            ></progress>
+            <p class="rest-note">
+              <span aria-hidden="true">☾</span>
+              Pausas fazem parte do cultivo. Tua planta não perde folhas.
+            </p>
+          </div>
+        </div>
+        <div class="garden-footer">
+          <span class="card-note">Leva tua plantinha para o README.</span>
+          <div class="share-actions">
+            <button class="subtle" id="copy" disabled>
+              Copiar para o README
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button class="download" id="download" disabled>
+              Baixar cartão SVG
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="activity-section" aria-labelledby="activity-title">
+        <div class="section-heading">
+          <h2 id="activity-title">Pequenos cuidados, dia após dia.</h2>
+          <span id="calendar-label">Teu último ano no GitHub</span>
+        </div>
+        <div class="activity-wrap">
+          <div
+            id="activity"
+            class="activity"
+            role="img"
+            aria-label="A atividade aparecerá depois da consulta"
+          ></div>
+        </div>
+        <div class="activity-footer">
+          <span>
+            Um dia ativo = um dia cultivado. A quantidade de commits não muda o
+            crescimento.
+          </span>
+          <span class="legend">
+            descanso
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            cultivo
+          </span>
+        </div>
+      </section>
+      <section class="stages-section" aria-labelledby="stages-title">
+        <div class="section-heading">
+          <h2 id="stages-title">Cada fase tem sua beleza.</h2>
+          <span>SEM PRESSA PARA FLORESCER</span>
+        </div>
+        <div id="stages" class="stages"></div>
+      </section>
+      <aside class="philosophy">
+        <span aria-hidden="true">✿</span>
+        <p>
+          Nem todo dia precisa ser produtivo.
+          <br />
+          <strong>Até os jardins mais bonitos precisam de descanso.</strong>
+        </p>
+        <span aria-hidden="true">✿</span>
+      </aside>
+      <details class="about">
+        <summary>O que faz minha plantinha crescer?</summary>
+        <p>
+          Contamos os dias com contribuições no calendário do GitHub: commits
+          reconhecidos pelo GitHub, pull requests, issues e revisões. Cada data
+          vale um ponto. Os estágios chegam com 0, 1, 7, 21, 45 e 90 dias
+          acumulados no histórico, em UTC. Pausas não tiram pontos.
+        </p>
+        <p>
+          O calendário segue as regras de contribuição do GitHub e pode demorar
+          para atualizar. Contagens de atividades privadas podem aparecer de
+          forma anônima conforme as configurações do perfil e o acesso do token
+          do servidor. Nenhum nome, conteúdo ou endereço de repositório privado
+          é consultado. Alterações ou exclusões no histórico do GitHub podem
+          mudar a contagem.
+        </p>
+      </details>
+    </main>
+    <footer class="page-footer">
+      <span>✿ plantinha de commit</span>
+      <span>Um jardim que cresce contigo.</span>
+      <a href="https://github.com/vallad00s/plantinha-de-commit">
+        Código aberto ↗
+      </a>
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

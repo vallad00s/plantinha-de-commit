@@ -1,103 +1,82 @@
-# 🌱 Plantinha de Commit
+# Plantinha de Commit 🌱
 
-Um jardim que cresce contigo. Digita teu usuário do GitHub, cultiva uma hortênsia em pixel art e leva teu jardim para o README.
+Uma hortênsia em pixel art que cresce com teus dias de atividade no GitHub.
 
-![Exemplo ilustrativo do cartão da plantinha](public/example.svg)
+A ideia é simples: tu coloca teu usuário e o site transforma teu histórico em uma plantinha. Cada dia em que tu contribuiu conta um ponto, seja com um commit ou com cinquenta. Quando tu faz uma pausa, ela descansa também.
 
-## O que já funciona
+![Exemplo do cartão da plantinha](public/example.svg)
 
-- Página responsiva com busca por usuário, calendário de atividade e mensagens em português.
-- API JSON com histórico acumulado de dias ativos.
-- Seis estágios: semente, broto, muda, primeiros botões, flores abrindo e floração completa.
-- Metas em **0, 1, 7, 21, 45 e 90 dias**. Cada data ativa vale um ponto, independentemente do número de commits.
-- Descanso não reduz o crescimento. O cálculo usa todos os anos disponíveis, sem janela móvel para determinar o estágio.
-- Cartão SVG independente, download e botão para copiar o Markdown do README.
-- Sem dependências de produção. Node.js 22 ou superior.
+## Como ela cresce
 
-## Rodar localmente
+| Dias de atividade | Fase              |
+| ----------------- | ----------------- |
+| 0                 | Semente           |
+| 1                 | Broto             |
+| 7                 | Muda              |
+| 21                | Primeiros botões  |
+| 45                | Flores abrindo    |
+| 90                | Floração completa |
 
-```sh
-git clone https://github.com/vallad00s/plantinha-de-commit.git
-cd plantinha-de-commit
-cp .env.example .env
-```
+O crescimento considera todo o histórico disponível. A grade mostra os últimos 365 dias, mas os dias antigos continuam contando para a planta.
 
-No PowerShell, o equivalente à última linha é `Copy-Item .env.example .env`.
+Usamos o calendário de contribuições do GitHub, que inclui commits, issues, pull requests e revisões. As datas seguem UTC e a semana começa na segunda-feira. Se o histórico for apagado ou mudar de visibilidade, a contagem pode mudar também.
 
-Configura `GITHUB_TOKEN` no `.env`, apenas no servidor. Prefere um token dedicado com o mínimo de acesso, sem acesso a repositórios privados e sem o escopo `read:user`. Nunca coloca o token em código, URLs, imagens ou variáveis de frontend. O `.env` está ignorado pelo Git.
+## Rodar no teu computador
 
-```sh
-npm start
-```
-
-Abre **http://localhost:3210**. Sem token, a página abre e a API explica a configuração pendente com HTTP 503. Não há dados fictícios disfarçados de consulta real.
-
-Para usar temporariamente a autenticação do GitHub CLI no PowerShell, sem salvar a credencial em arquivo:
+Precisa de Node.js 22 ou superior e de um token do GitHub para consultar a API.
 
 ```powershell
-$env:GITHUB_TOKEN = gh auth token
+git clone https://github.com/vallad00s/plantinha-de-commit.git
+cd plantinha-de-commit
+Copy-Item .env.example .env
+```
+
+No Linux ou macOS, usa `cp .env.example .env` na última linha.
+
+Coloca o token em `GITHUB_TOKEN`, no arquivo `.env`. Usa uma credencial dedicada, com o menor acesso possível. Esse arquivo fica fora do Git e o token fica no servidor.
+
+```sh
 npm start
 ```
 
-O token do CLI pode ter mais acesso que o necessário. Usa um token dedicado de acesso mínimo no ambiente publicado.
+Depois, abre [localhost:3210](http://localhost:3210). O site usa HTML, CSS e JavaScript, com um servidor Node sem dependências de produção.
 
-## API
+## Colocar no README
+
+O site gera um cartão SVG. Tu pode baixar a imagem e colocar no teu repositório ou copiar o Markdown pelo botão da página.
+
+Para o cartão acompanhar tua atividade, a API precisa estar publicada. O cartão que coloquei no meu perfil, por enquanto, é uma imagem salva.
+
+O projeto tem configuração para Vercel: importa o repositório, escolhe o preset **Other**, usa `public` como diretório de saída, deixa o comando de build vazio e configura `GITHUB_TOKEN` no ambiente do servidor. GitHub Pages sozinho não executa esta API.
+
+Com a aplicação publicada, troca `TEU-DOMINIO` pelo endereço dela:
+
+```markdown
+[![Minha Plantinha de Commit](https://TEU-DOMINIO/api/garden?username=vallad00s&format=svg)](https://TEU-DOMINIO/?username=vallad00s)
+```
+
+O GitHub faz cache de imagens, então o cartão pode levar um tempo para atualizar.
+
+## API e privacidade
 
 ```http
 GET /api/garden?username=vallad00s
 GET /api/garden?username=vallad00s&format=svg
 ```
 
-A primeira rota retorna `username`, `cultivatedDays`, `daysThisWeek`, `stage`, `stageName`, `nextStage`, `message`, `activity`, `updatedAt`, `source` e `timezone`. A segunda retorna `image/svg+xml`, com o mesmo estágio e contagem. `HEAD` também é suportado.
+A primeira rota retorna os dados do jardim em JSON. A segunda retorna o cartão. Os campos, erros e limites estão em [docs/api.md](docs/api.md).
 
-Erros: **400** nome inválido; **404** usuário inexistente; **405** método inválido; **429** limite do GitHub; **502** falha do GitHub; **503** configuração ausente ou excesso de consultas simultâneas.
+A consulta usa a [API GraphQL do GitHub](https://docs.github.com/en/graphql/reference/users). Dependendo das configurações do perfil e do acesso do token, o calendário pode incluir contagens anônimas de atividade privada. A aplicação não consulta nomes nem conteúdos de repositórios privados. Para restringir o acesso, usa um token sem permissão para repositórios privados e sem o escopo `read:user`.
 
-Há cache em memória de uma hora, no máximo 100 perfis, agrupamento de consultas simultâneas do mesmo perfil e limite de oito consultas concorrentes por instância. O cache HTTP tem cinco minutos no navegador e uma hora no CDN. Esse limite não substitui proteção contra abuso na hospedagem; ativa limites por IP no provedor se necessário. A primeira consulta de um perfil antigo busca o histórico em lotes de quatro anos.
-
-## Publicar
-
-O código está pronto para Vercel: importa este repositório, seleciona o preset **Other**, deixa o diretório de saída como `public`, configura `GITHUB_TOKEN` como segredo do servidor e publica. Não precisa de comando de build. O `vercel.json` configura a função em `/api/garden`.
-
-**O repositório no GitHub não hospeda a API sozinho.** GitHub Pages não executa o servidor Node. Para usar o cartão dinâmico em um README, primeiro publica a aplicação em uma hospedagem que execute a API.
-
-Depois do deploy, substitui `TEU-DOMINIO`:
-
-```markdown
-[![Minha Plantinha de Commit](https://TEU-DOMINIO/api/garden?username=vallad00s&format=svg)](https://TEU-DOMINIO/?username=vallad00s)
-```
-
-O botão na página publicada já copia esse código com o domínio e o usuário corretos. O GitHub faz cache de imagens e pode demorar para atualizar o cartão.
-
-## Dados, privacidade e descanso
-
-Usamos a [API GraphQL oficial do GitHub](https://docs.github.com/en/graphql/reference/users), com `contributionYears` e `contributionCalendar`. São dias de contribuições reconhecidas pelo GitHub, incluindo commits, issues, pull requests e revisões, não uma contagem de todos os commits de todos os branches.
-
-O calendário é processado em UTC; a semana começa na segunda-feira. Dados podem demorar para aparecer conforme as regras do GitHub. Os últimos 365 dias aparecem na grade; todo o histórico disponível determina o estágio.
-
-O calendário pode incluir contagens anônimas de contribuições privadas conforme as preferências do perfil e o acesso da credencial. Não consultamos nomes, conteúdos ou URLs de repositórios privados. Para limitar a aplicação à visão pública, configura uma credencial sem acesso privado. Não usamos a contagem como medida de produtividade.
-
-Pausas nunca removem pontos. Exclusões, mudanças de visibilidade e outras correções no histórico do GitHub podem mudar a contagem: esta versão não mantém um banco persistente de conquistas. O cache em memória é descartável e não é um registro de conquistas.
-
-## Verificar
+## Mexer no código
 
 ```sh
+npm ci
 npm run check
 ```
 
-Os testes cobrem limite diário, seis metas, calendário UTC, descanso e virada do ano, validação, erros de configuração, cache e exportação SVG. Os testes usam dados controlados e não precisam de token. Uma consulta real ao perfil `vallad00s` e a renderização desktop e móvel também foram verificadas durante a criação.
+`check` confere a formatação, a sintaxe e os testes. Para rodar só os testes, usa `npm test`. Para formatar os arquivos, `npm run format`.
 
-## Estrutura
+As regras de crescimento ficam em `lib/garden.mjs`. O site e a API compartilham as metas em `public/stages.js` e os desenhos em `public/plant.js`.
 
-```text
-api/garden.mjs      Endpoint JSON e SVG, compatível com Vercel
-lib/github.mjs      Cliente GraphQL, cache e limites
-lib/garden.mjs      Regras de cultivo
-lib/card.mjs        Cartão compartilhável
-public/            Página, estilos e pixel art SVG original
-server.mjs         Servidor local
-test/              Testes com node:test
-```
-
-Espécies, vasos extras e um jardim por repositório ficam para uma próxima versão.
-
-Licença MIT.
+Licença [MIT](LICENSE).
