@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "rewrites": [{ "source": "/api/garden", "destination": "/api/garden.mjs" }],
+  "functions": { "api/garden.mjs": { "maxDuration": 60 } }
+}
